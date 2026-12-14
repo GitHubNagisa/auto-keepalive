@@ -14,6 +14,12 @@ jobs:
   keepalive:
     runs-on: ubuntu-latest
     steps:
+      # 这一步是关键：拉取仓库，生成 .git
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
       - name: Auto keepalive
         run: |
           RANDOM_MIN=$(( RANDOM % 11 + 10 ))
@@ -21,4 +27,4 @@ jobs:
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
           git commit --allow-empty -m "keepalive"
-          git push
+          git push origin main
