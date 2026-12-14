@@ -15,11 +15,10 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
-          ref: master # 你的分支是master，不要改
-
+          ref: main # 修改这里为main
       - name: 空提交保活
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git commit --allow-empty -m "keepalive: 自动保活，防止定时任务休眠"
-          git push origin master
+          git push origin main # 修改这里为main
